@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Teka Teki — Main, Asah Otak, Dapat Saldo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#beranda" data-nav="beranda">
+      <span class="brand-mark" aria-hidden="true">?</span>
+      <span>Teka Teki</span>
+    </a>
+    <nav class="nav" aria-label="Navigasi utama">
+      <button class="nav-btn is-active" data-nav="beranda">Beranda</button>
+      <button class="nav-btn" data-nav="main">Main</button>
+      <button class="nav-btn" data-nav="dompet">Dompet</button>
+    </nav>
+    <div class="status">
+      <span class="chip" title="Nyawa"><span aria-hidden="true">❤</span> <b id="lives">5</b></span>
+      <span class="chip chip-coin" title="Koin"><span aria-hidden="true">●</span> <b id="coins">0</b></span>
+      <button class="icon-btn" id="themeToggle" aria-label="Ganti mode terang atau gelap">☾</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- BERANDA -->
+    <section class="view is-active" id="view-beranda">
+      <div class="hero">
+        <div class="hero-text">
+          <h1>Main, asah otak, dapat saldo.</h1>
+          <p>Tebak teka-teki, kumpulkan koin, tukar jadi saldo e-wallet. Tanpa deposit, tanpa taruhan.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" data-nav="main">Mulai main</button>
+            <button class="btn btn-ghost" data-nav="dompet">Lihat dompet</button>
+          </div>
+          <p class="fine">10 koin = Rp 1. Tarik saldo mulai Rp 1.000 untuk penarikan pertama.</p>
+        </div>
+        <div class="hero-puzzle" aria-label="Contoh teka-teki">
+          <p class="hero-q">Makin diambil, makin besar. Apakah aku?</p>
+          <div class="demo-tiles" id="demoTiles"></div>
+        </div>
+      </div>
+
+      <div class="how">
+        <div class="how-item"><h3>Tebak</h3><p>Susun huruf menjadi jawaban teka-teki.</p></div>
+        <div class="how-item"><h3>Kumpulkan</h3><p>Setiap jawaban benar memberi 10 koin.</p></div>
+        <div class="how-item"><h3>Tukar</h3><p>Koin jadi saldo DANA, OVO, GoPay, ShopeePay, atau pulsa.</p></div>
+      </div>
+    </section>
+
+    <!-- MAIN -->
+    <section class="view" id="view-main">
+      <div class="game">
+        <div class="game-head">
+          <span class="level" id="levelLabel">Soal 1 dari 12</span>
+          <div class="progress" aria-hidden="true"><div id="progressBar"></div></div>
+        </div>
+        <p class="riddle" id="riddle"></p>
+        <p class="clue" id="clue" hidden></p>
+        <div class="slots" id="slots" aria-label="Jawaban kamu"></div>
+        <div class="tiles" id="tiles" aria-label="Pilihan huruf"></div>
+        <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+        <div class="game-actions">
+          <button class="btn btn-ghost" id="btnClear">Hapus</button>
+          <button class="btn btn-ghost" id="btnHint">Petunjuk (−20 koin)</button>
+          <button class="btn btn-ghost" id="btnSkip">Lewati (−1 nyawa)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- DOMPET -->
+    <section class="view" id="view-dompet">
+      <div class="wallet">
+        <div class="balance-card">
+          <span class="label">Saldo kamu</span>
+          <strong id="balanceRp">Rp 0</strong>
+          <span class="sub"><span id="coins2">0</span> koin · 10 koin = Rp 1</span>
+        </div>
+
+        <div class="panel">
+          <h2>Tarik saldo</h2>
+          <p class="hint-text" id="minInfo"></p>
+          <label for="method">Metode</label>
+          <select id="method">
+            <option>DANA</option><option>OVO</option><option>GoPay</option><option>ShopeePay</option><option>Pulsa</option>
+          </select>
+          <label for="account">Nomor tujuan</label>
+          <input id="account" type="tel" inputmode="numeric" placeholder="08xxxxxxxxxx">
+          <button class="btn btn-primary btn-block" id="btnWithdraw">Tarik saldo</button>
+          <p class="feedback" id="wFeedback" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="panel">
+          <h2>Bonus harian</h2>
+          <p class="hint-text">Ambil 30 koin gratis sekali sehari.</p>
+          <button class="btn btn-accent" id="btnDaily">Ambil bonus</button>
+        </div>
+
+        <div class="panel">
+          <h2>Riwayat</h2>
+          <ul class="history" id="history"></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL NYAWA HABIS -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+      <h2 id="mTitle">Nyawa habis</h2>
+      <p>Tonton iklan singkat untuk dapat 3 nyawa dan lanjut main.</p>
+      <button class="btn btn-primary btn-block" id="btnAd">Tonton iklan (simulasi)</button>
+      <button class="btn btn-ghost btn-block" id="btnCloseModal">Nanti saja</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <footer class="foot">Teka Teki adalah game asah otak. Bukan judi, tanpa taruhan, tanpa deposit. Versi demo: penarikan saldo hanya simulasi.</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
